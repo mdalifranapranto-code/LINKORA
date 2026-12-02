@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#eee8ff" />
+  <meta name="description" content="LINKORA — আপনার সব গুরুত্বপূর্ণ লিংক এক জায়গায়, অফলাইনেও।" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>LINKORA — Smart Link Manager</title>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar glass">
+    <a class="brand" href="./"><span class="brand-mark">L</span><span>LINKORA<small>YOUR LINKS, ORGANIZED.</small></span></a>
+    <div class="top-actions"><span id="connection" class="status"><i></i> Offline-ready</span><button id="connectBtn" class="btn btn-dark">Connect Google</button></div>
+  </header>
+  <main class="shell">
+    <section class="hero"><div><p class="eyebrow">YOUR PERSONAL LINK LIBRARY</p><h1>সব লিংক, <span>এক জায়গায়।</span></h1><p class="sub">সংরক্ষণ করুন, সাজিয়ে রাখুন, যেকোনো সময় খুঁজে নিন।</p></div><div class="hero-stat glass"><strong id="totalCount">0</strong><span>Saved links</span></div></section>
+    <section class="composer glass"><div class="section-heading"><div><p class="eyebrow">QUICK SAVE</p><h2>নতুন লিংক যোগ করুন</h2></div><span class="save-icon">＋</span></div>
+      <form id="linkForm"><label for="urlInput">Website URL</label><div class="url-row"><input id="urlInput" type="url" placeholder="https://example.com" required /><button class="btn btn-primary" type="submit">Save link <span>↗</span></button></div>
+      <div class="form-grid"><div><label for="titleInput">Title</label><input id="titleInput" placeholder="Website title (optional)" /></div><div><label for="categoryInput">Category</label><input id="categoryInput" list="categoryOptions" placeholder="e.g. AI Tools" /><datalist id="categoryOptions"><option>AI Tools</option><option>Learning</option><option>Work</option><option>Entertainment</option><option>Development</option><option>Other</option></datalist></div></div>
+      <label for="noteInput">Note (optional)</label><textarea id="noteInput" rows="2" placeholder="এই ওয়েবসাইটটি কী কাজে লাগে?"></textarea><p class="hint">টিপ: Title না দিলে ওয়েবসাইটের domain-কে title হিসেবে ব্যবহার করা হবে।</p></form>
+    </section>
+    <section class="library"><div class="library-head"><div><p class="eyebrow">YOUR COLLECTION</p><h2>My Library</h2></div><div class="tools"><input id="searchInput" class="search" placeholder="⌕  Search links..." /><select id="categoryFilter"><option value="">All categories</option></select><button id="syncBtn" class="btn btn-light">↻ Sync</button></div></div>
+      <div class="filter-row"><button class="chip active" data-filter="all">All links</button><button class="chip" data-filter="favorites">★ Favorites</button><span id="syncInfo" class="sync-info">Local storage active</span></div>
+      <div id="linksGrid" class="links-grid"><div class="empty glass"><div>✧</div><h3>আপনার লিংক লাইব্রেরি খালি</h3><p>উপরের বক্সে একটি URL দিয়ে প্রথম লিংকটি সংরক্ষণ করুন।</p></div></div>
+    </section>
+    <footer>LINKORA <span>•</span> Offline-first link manager <span>•</span> Your data stays in your Google Sheet</footer>
+  </main>
+  <dialog id="editDialog" class="edit-dialog glass"><form id="editForm" method="dialog"><div class="section-heading"><h2>Edit link</h2><button type="button" id="closeDialog" class="icon-btn">×</button></div><input type="hidden" id="editId"/><label>Title</label><input id="editTitle" required/><label>URL</label><input id="editUrl" type="url" required/><label>Category</label><input id="editCategory"/><label>Note</label><textarea id="editNote" rows="3"></textarea><button class="btn btn-primary full" type="submit">Save changes</button></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="./config.js"></script><script src="./app.js"></script>
+</body>
+</html>
